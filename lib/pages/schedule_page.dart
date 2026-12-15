@@ -74,7 +74,7 @@ class _ScheduleHero extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.borderDark),
       ),
       child: Row(
         children: <Widget>[

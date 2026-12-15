@@ -127,7 +127,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Р’С‹Р±РµСЂРёС‚Рµ РіСЂСѓРїРїСѓ РёР· СЃРїРёСЃРєР°: ${supportedAdminGroups.join(', ')}.',
+            'Выберите группу из списка: ${supportedAdminGroups.join(', ')}.',
           ),
         ),
       );
@@ -160,7 +160,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     final error = appState.saveError;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(error ?? 'РџСЂРѕС„РёР»СЊ СЃРѕС…СЂР°РЅРµРЅ.'),
+        content: Text(error ?? 'Профиль сохранен.'),
       ),
     );
   }
@@ -176,7 +176,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'Р—Р°РїРѕР»РЅРёС‚Рµ РІСЃРµ РїРѕР»СЏ СѓСЂРѕРєР°: РґРµРЅСЊ, РІСЂРµРјСЏ, РїСЂРµРґРјРµС‚, Р°СѓРґРёС‚РѕСЂРёСЏ, РїСЂРµРїРѕРґР°РІР°С‚РµР»СЊ, С‚РёРї.',
+            'Заполните все поля урока: день, время, предмет, аудитория, преподаватель, тип.',
           ),
         ),
       );
@@ -192,7 +192,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     final error = appState.saveError;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(error ?? 'Р Р°СЃРїРёСЃР°РЅРёРµ СЃРѕС…СЂР°РЅРµРЅРѕ.'),
+        content: Text(error ?? 'Расписание сохранено.'),
       ),
     );
   }
@@ -204,7 +204,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     );
     final file = await openFile(
       acceptedTypeGroups: const <XTypeGroup>[excelType],
-      confirmButtonText: 'РРјРїРѕСЂС‚',
+      confirmButtonText: 'Импорт',
     );
     if (file == null) {
       return;
@@ -234,7 +234,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'РРјРїРѕСЂС‚РёСЂРѕРІР°РЅРѕ РїР°СЂ: ${importedLessons.length}. РќР°Р¶РјРёС‚Рµ "РЎРѕС…СЂР°РЅРёС‚СЊ СЂР°СЃРїРёСЃР°РЅРёРµ".',
+            'Импортировано пар: ${importedLessons.length}. Нажмите "Сохранить расписание".',
           ),
         ),
       );
@@ -244,7 +244,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('РћС€РёР±РєР° РёРјРїРѕСЂС‚Р°: ${error.message}'),
+          content: Text('Ошибка импорта: ${error.message}'),
         ),
       );
     } catch (_) {
@@ -254,7 +254,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content:
-              Text('РќРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ Excel-С„Р°Р№Р».'),
+              Text('Не удалось прочитать Excel-файл.'),
         ),
       );
     }
@@ -267,7 +267,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
     );
     final file = await openFile(
       acceptedTypeGroups: const <XTypeGroup>[excelType],
-      confirmButtonText: 'РРјРїРѕСЂС‚ РґР»СЏ РІСЃРµС…',
+      confirmButtonText: 'Импорт для всех',
     );
     if (file == null) {
       return;
@@ -288,7 +288,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                'РћС€РёР±РєР° РјР°СЃСЃРѕРІРѕРіРѕ РёРјРїРѕСЂС‚Р°: $bulkError'),
+                'Ошибка массового импорта: $bulkError'),
           ),
         );
         return;
@@ -296,16 +296,16 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
 
       final failedPreview = result.failedStudents.take(3).join('; ');
       final failedSuffix = result.failedCount > 0
-          ? ' РћС€РёР±РєРё: ${result.failedCount}. ${failedPreview.isEmpty ? '' : failedPreview}'
+          ? ' Ошибки: ${result.failedCount}. ${failedPreview.isEmpty ? '' : failedPreview}'
           : '';
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'РРјРїРѕСЂС‚ РґР»СЏ РІСЃРµС… Р·Р°РІРµСЂС€РµРЅ. '
-            'РЎС‚СѓРґРµРЅС‚РѕРІ: ${result.totalStudents}, '
-            'СЃ СЃРѕРІРїР°РґР°СЋС‰РµР№ РіСЂСѓРїРїРѕР№: ${result.matchedStudents}, '
-            'РѕР±РЅРѕРІР»РµРЅРѕ: ${result.updatedStudents}, '
-            'РїСЂРѕРїСѓС‰РµРЅРѕ: ${result.skippedStudents}.'
+            'Импорт для всех завершен. '
+            'Студентов: ${result.totalStudents}, '
+            'с совпадающей группой: ${result.matchedStudents}, '
+            'обновлено: ${result.updatedStudents}, '
+            'пропущено: ${result.skippedStudents}.'
             '$failedSuffix',
           ),
           duration: const Duration(seconds: 7),
@@ -317,7 +317,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('РћС€РёР±РєР° РёРјРїРѕСЂС‚Р°: ${error.message}'),
+          content: Text('Ошибка импорта: ${error.message}'),
         ),
       );
     } catch (_) {
@@ -327,7 +327,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-              'РќРµ СѓРґР°Р»РѕСЃСЊ РІС‹РїРѕР»РЅРёС‚СЊ РјР°СЃСЃРѕРІС‹Р№ РёРјРїРѕСЂС‚ СЂР°СЃРїРёСЃР°РЅРёСЏ.'),
+              'Не удалось выполнить массовый импорт расписания.'),
         ),
       );
     }
@@ -339,11 +339,11 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
   }) async {
     final titleController = TextEditingController(text: document?.title ?? '');
     const statuses = <String>[
-      'Р—Р°РїСЂРѕС€РµРЅ',
-      'Р’ СЂР°Р±РѕС‚Рµ',
-      'Р“РѕС‚РѕРІ',
-      'РўСЂРµР±СѓРµС‚ РїРѕРґРїРёСЃСЊ',
-      'Р”РѕСЃС‚СѓРїРµРЅ',
+      'Запрошен',
+      'В работе',
+      'Готов',
+      'Требует подпись',
+      'Доступен',
     ];
     var selectedStatus = document?.status ?? statuses.first;
 
@@ -355,8 +355,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             return AlertDialog(
               title: Text(
                 document == null
-                    ? 'РќРѕРІС‹Р№ РґРѕРєСѓРјРµРЅС‚'
-                    : 'Р РµРґР°РєС‚РёСЂРѕРІР°РЅРёРµ РґРѕРєСѓРјРµРЅС‚Р°',
+                    ? 'Новый документ'
+                    : 'Редактирование документа',
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -364,7 +364,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                   TextField(
                     controller: titleController,
                     decoration: const InputDecoration(
-                      labelText: 'РќР°Р·РІР°РЅРёРµ РґРѕРєСѓРјРµРЅС‚Р°',
+                      labelText: 'Название документа',
                       prefixIcon: Icon(Icons.description_outlined),
                     ),
                   ),
@@ -372,7 +372,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                   DropdownButtonFormField<String>(
                     initialValue: selectedStatus,
                     decoration: const InputDecoration(
-                      labelText: 'РЎС‚Р°С‚СѓСЃ',
+                      labelText: 'Статус',
                       prefixIcon: Icon(Icons.flag_outlined),
                     ),
                     items: statuses
@@ -397,11 +397,11 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               actions: <Widget>[
                 TextButton(
                   onPressed: () => Navigator.of(dialogContext).pop(false),
-                  child: const Text('РћС‚РјРµРЅР°'),
+                  child: const Text('Отмена'),
                 ),
                 FilledButton(
                   onPressed: () => Navigator.of(dialogContext).pop(true),
-                  child: const Text('РЎРѕС…СЂР°РЅРёС‚СЊ'),
+                  child: const Text('Сохранить'),
                 ),
               ],
             );
@@ -431,8 +431,8 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
         content: Text(
           appState.saveError ??
               (document == null
-                  ? 'Р”РѕРєСѓРјРµРЅС‚ РґРѕР±Р°РІР»РµРЅ.'
-                  : 'Р”РѕРєСѓРјРµРЅС‚ РѕР±РЅРѕРІР»РµРЅ.'),
+                  ? 'Документ добавлен.'
+                  : 'Документ обновлен.'),
         ),
       ),
     );
@@ -453,9 +453,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
 
     final successText = switch (status) {
       'ready' =>
-        'Р—Р°РїСЂРѕСЃ РѕС‚РјРµС‡РµРЅ РєР°Рє РіРѕС‚РѕРІС‹Р№, РґРѕРєСѓРјРµРЅС‚ РѕР±РЅРѕРІР»РµРЅ.',
-      'processing' => 'Р—Р°РїСЂРѕСЃ РїРµСЂРµРІРµРґРµРЅ РІ СЂР°Р±РѕС‚Сѓ.',
-      _ => 'РЎС‚Р°С‚СѓСЃ Р·Р°РїСЂРѕСЃР° РѕР±РЅРѕРІР»РµРЅ.',
+        'Запрос отмечен как готовый, документ обновлен.',
+      'processing' => 'Запрос переведен в работу.',
+      _ => 'Статус запроса обновлен.',
     };
 
     ScaffoldMessenger.of(context).showSnackBar(
@@ -496,14 +496,14 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('РђРґРјРёРЅ-РїР°РЅРµР»СЊ СЂР°СЃРїРёСЃР°РЅРёСЏ'),
+        title: const Text('Админ-панель расписания'),
         actions: [
           IconButton(
             onPressed: appState.isLoadingStudents
                 ? null
                 : () => context.read<AdminAppState>().refreshStudents(),
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'РћР±РЅРѕРІРёС‚СЊ СЃРїРёСЃРѕРє',
+            tooltip: 'Обновить список',
           ),
           TextButton.icon(
             onPressed: appState.isBulkImporting
@@ -518,12 +518,12 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.file_upload_rounded),
-            label: const Text('РРјРїРѕСЂС‚ РІСЃРµРј'),
+            label: const Text('Импорт всем'),
           ),
           TextButton.icon(
             onPressed: () => context.read<AdminAppState>().signOut(),
             icon: const Icon(Icons.logout_rounded),
-            label: const Text('Р’С‹Р№С‚Рё'),
+            label: const Text('Выйти'),
           ),
           const SizedBox(width: 8),
         ],
@@ -569,7 +569,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                                           ),
                                           const SizedBox(height: 6),
                                           Text(
-                                            '${selected.profile.group} вЂў ${selected.profile.email}',
+                                            '${selected.profile.group} • ${selected.profile.email}',
                                             style: Theme.of(context)
                                                 .textTheme
                                                 .bodySmall,
@@ -596,7 +596,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                                               )
                                             : const Icon(Icons.save_rounded),
                                         label: const Text(
-                                            'РЎРѕС…СЂР°РЅРёС‚СЊ РїСЂРѕС„РёР»СЊ'),
+                                            'Сохранить профиль'),
                                       ),
                                     if (_selectedEditorTab ==
                                         _EditorTab.schedule)
@@ -611,7 +611,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                                             icon: const Icon(
                                               Icons.upload_file_rounded,
                                             ),
-                                            label: const Text('РРјРїРѕСЂС‚'),
+                                            label: const Text('Импорт'),
                                           ),
                                           FilledButton.icon(
                                             onPressed: appState.isSavingSchedule
@@ -633,7 +633,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                                                     Icons.save_as_rounded,
                                                   ),
                                             label: const Text(
-                                                'РЎРѕС…СЂР°РЅРёС‚СЊ СЂР°СЃРїРёСЃР°РЅРёРµ'),
+                                                'Сохранить расписание'),
                                           ),
                                         ],
                                       ),
@@ -644,17 +644,17 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                                   segments: const [
                                     ButtonSegment<_EditorTab>(
                                       value: _EditorTab.profile,
-                                      label: Text('РџСЂРѕС„РёР»СЊ'),
+                                      label: Text('Профиль'),
                                       icon: Icon(Icons.person_rounded),
                                     ),
                                     ButtonSegment<_EditorTab>(
                                       value: _EditorTab.schedule,
-                                      label: Text('Р Р°СЃРїРёСЃР°РЅРёРµ'),
+                                      label: Text('Расписание'),
                                       icon: Icon(Icons.calendar_month_rounded),
                                     ),
                                     ButtonSegment<_EditorTab>(
                                       value: _EditorTab.documents,
-                                      label: Text('Р”РѕРєСѓРјРµРЅС‚С‹'),
+                                      label: Text('Документы'),
                                       icon: Icon(Icons.description_rounded),
                                     ),
                                   ],
@@ -726,7 +726,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'РџСЂРѕС„РёР»СЊ СЃС‚СѓРґРµРЅС‚Р°',
+              'Профиль студента',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: const Color(0xFF10233B),
@@ -734,7 +734,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             ),
             const SizedBox(height: 4),
             Text(
-              'ID: ${selected.id} вЂў РЎС‚СѓРґРµРЅС‡РµСЃРєРёР№ ID: ${selected.profile.studentId}',
+              'ID: ${selected.id} • Студенческий ID: ${selected.profile.studentId}',
               style: const TextStyle(color: Color(0xFF5F6A79)),
             ),
             const SizedBox(height: 16),
@@ -744,7 +744,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               children: [
                 _wideField(
                   controller: _fullNameController,
-                  label: 'Р¤РРћ',
+                  label: 'ФИО',
                   icon: Icons.person_outline_rounded,
                 ),
                 _groupField(),
@@ -754,31 +754,31 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                   icon: Icons.alternate_email_rounded,
                   readOnly: true,
                   helperText:
-                      'РњРµРЅСЏРµС‚СЃСЏ С‚РѕР»СЊРєРѕ РІ Supabase Auth, Р·РґРµСЃСЊ РґРѕСЃС‚СѓРїРµРЅ РїСЂРѕСЃРјРѕС‚СЂ.',
+                      'Меняется только в Supabase Auth, здесь доступен просмотр.',
                 ),
                 _wideField(
                   controller: _phoneController,
-                  label: 'РўРµР»РµС„РѕРЅ',
+                  label: 'Телефон',
                   icon: Icons.phone_outlined,
                 ),
                 _wideField(
                   controller: _curatorController,
-                  label: 'РљСѓСЂР°С‚РѕСЂ',
+                  label: 'Куратор',
                   icon: Icons.support_agent_rounded,
                 ),
                 _smallField(
                   controller: _attendanceController,
-                  label: 'РџРѕСЃРµС‰Р°РµРјРѕСЃС‚СЊ (%)',
+                  label: 'Посещаемость (%)',
                   icon: Icons.percent_rounded,
                 ),
                 _smallField(
                   controller: _completedController,
-                  label: 'Р’С‹РїРѕР»РЅРµРЅРѕ Р·Р°РґР°РЅРёР№',
+                  label: 'Выполнено заданий',
                   icon: Icons.task_alt_rounded,
                 ),
                 _smallField(
                   controller: _totalController,
-                  label: 'Р’СЃРµРіРѕ Р·Р°РґР°РЅРёР№',
+                  label: 'Всего заданий',
                   icon: Icons.playlist_add_check_rounded,
                 ),
               ],
@@ -795,7 +795,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.save_rounded),
-              label: const Text('РЎРѕС…СЂР°РЅРёС‚СЊ РїСЂРѕС„РёР»СЊ'),
+              label: const Text('Сохранить профиль'),
             ),
           ],
         ),
@@ -815,7 +815,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
               children: [
                 Expanded(
                   child: Text(
-                    'Р Р°СЃРїРёСЃР°РЅРёРµ',
+                    'Расписание',
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.w700,
                           color: const Color(0xFF10233B),
@@ -829,20 +829,20 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                     });
                   },
                   icon: const Icon(Icons.add_rounded),
-                  label: const Text('Р”РѕР±Р°РІРёС‚СЊ РїР°СЂСѓ'),
+                  label: const Text('Добавить пару'),
                 ),
                 const SizedBox(width: 8),
                 OutlinedButton.icon(
                   onPressed: () =>
                       _importScheduleFromExcel(context.read<AdminAppState>()),
                   icon: const Icon(Icons.upload_file_rounded),
-                  label: const Text('РРјРїРѕСЂС‚ РёР· Excel'),
+                  label: const Text('Импорт из Excel'),
                 ),
               ],
             ),
             const SizedBox(height: 12),
             if (_lessons.isEmpty)
-              const Text('Р Р°СЃРїРёСЃР°РЅРёРµ РїСѓСЃС‚РѕРµ.')
+              const Text('Расписание пустое.')
             else
               Column(
                 children: [
@@ -875,7 +875,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.save_as_rounded),
-              label: const Text('РЎРѕС…СЂР°РЅРёС‚СЊ СЂР°СЃРїРёСЃР°РЅРёРµ'),
+              label: const Text('Сохранить расписание'),
             ),
           ],
         ),
@@ -900,7 +900,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                   children: [
                     Expanded(
                       child: Text(
-                        'Р”РѕРєСѓРјРµРЅС‚С‹ Рё Р·Р°РїСЂРѕСЃС‹',
+                        'Документы и запросы',
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontWeight: FontWeight.w700,
                               color: const Color(0xFF10233B),
@@ -912,24 +912,24 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                           ? null
                           : () => _editDocument(context.read<AdminAppState>()),
                       icon: const Icon(Icons.add_rounded),
-                      label: const Text('Р”РѕР±Р°РІРёС‚СЊ РґРѕРєСѓРјРµРЅС‚'),
+                      label: const Text('Добавить документ'),
                     ),
                   ],
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'Р—Р°РїСЂРѕСЃС‹ РЅР° СЃРїСЂР°РІРєРё',
+                  'Запросы на справки',
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'РЎС‚Р°С‚СѓСЃС‹ Р·Р°СЏРІРѕРє РјРѕР¶РЅРѕ РѕР±РЅРѕРІР»СЏС‚СЊ РїСЂСЏРјРѕ РѕС‚СЃСЋРґР°. Р”Р»СЏ РіРѕС‚РѕРІС‹С… Р·Р°РїСЂРѕСЃРѕРІ РґРѕРєСѓРјРµРЅС‚ Сѓ СЃС‚СѓРґРµРЅС‚Р° С‚РѕР¶Рµ РѕР±РЅРѕРІРёС‚СЃСЏ.',
+                  'Статусы заявок можно обновлять прямо отсюда. Для готовых запросов документ у студента тоже обновится.',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 16),
                 if (selected.certificateRequests.isEmpty)
                   Text(
-                    'РЈ СЌС‚РѕРіРѕ СЃС‚СѓРґРµРЅС‚Р° РїРѕРєР° РЅРµС‚ Р·Р°РїСЂРѕСЃРѕРІ РЅР° СЃРїСЂР°РІРєРё.',
+                    'У этого студента пока нет запросов на справки.',
                     style: Theme.of(context).textTheme.bodySmall,
                   )
                 else
@@ -990,7 +990,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                                           request,
                                           'processing',
                                         ),
-                                child: const Text('Р’ СЂР°Р±РѕС‚Сѓ'),
+                                child: const Text('В работу'),
                               ),
                               FilledButton(
                                 onPressed: appState.isSavingDocuments ||
@@ -1001,7 +1001,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                                           request,
                                           'ready',
                                         ),
-                                child: const Text('Р“РѕС‚РѕРІРѕ'),
+                                child: const Text('Готово'),
                               ),
                             ],
                           ),
@@ -1029,7 +1029,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Р”РѕРєСѓРјРµРЅС‚С‹',
+              'Документы',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: const Color(0xFF10233B),
@@ -1037,13 +1037,13 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
             ),
             const SizedBox(height: 4),
             Text(
-              'РўРµРєСѓС‰РёРµ РґРѕРєСѓРјРµРЅС‚С‹ Рё РёС… СЃС‚Р°С‚СѓСЃ.',
+              'Текущие документы и их статус.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 16),
             if (selected.documents.isEmpty)
               Text(
-                'РЈ СЃС‚СѓРґРµРЅС‚Р° РїРѕРєР° РЅРµС‚ РґРѕРєСѓРјРµРЅС‚РѕРІ.',
+                'У студента пока нет документов.',
                 style: Theme.of(context).textTheme.bodySmall,
               )
             else
@@ -1073,7 +1073,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '${document.status} вЂў ${document.updatedAt}',
+                            '${document.status} • ${document.updatedAt}',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ],
@@ -1084,7 +1084,7 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
                         context.read<AdminAppState>(),
                         document: document,
                       ),
-                      tooltip: 'Р РµРґР°РєС‚РёСЂРѕРІР°С‚СЊ',
+                      tooltip: 'Редактировать',
                       icon: const Icon(Icons.edit_outlined),
                     ),
                   ],
@@ -1132,13 +1132,13 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
         initialValue: selectedGroup,
         hint: Text(hasUnsupportedGroup
             ? currentGroup
-            : 'Р’С‹Р±РµСЂРёС‚Рµ РіСЂСѓРїРїСѓ'),
+            : 'Выберите группу'),
         decoration: InputDecoration(
-          labelText: 'Р“СЂСѓРїРїР°',
+          labelText: 'Группа',
           prefixIcon: const Icon(Icons.groups_rounded),
           helperText: hasUnsupportedGroup
-              ? 'РўРµРєСѓС‰Р°СЏ РіСЂСѓРїРїР° РЅРµ РїРѕРґРґРµСЂР¶РёРІР°РµС‚СЃСЏ. Р’С‹Р±РµСЂРёС‚Рµ РіСЂСѓРїРїСѓ РёР· С€Р°Р±Р»РѕРЅР°.'
-              : 'Р”РѕСЃС‚СѓРїРЅС‹ С‚РѕР»СЊРєРѕ РіСЂСѓРїРїС‹ РёР· С€Р°Р±Р»РѕРЅР° Excel.',
+              ? 'Текущая группа не поддерживается. Выберите группу из шаблона.'
+              : 'Доступны только группы из шаблона Excel.',
         ),
         items: supportedAdminGroups
             .map(

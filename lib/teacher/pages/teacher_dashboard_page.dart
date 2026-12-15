@@ -28,19 +28,19 @@ class TeacherDashboardPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('РљР°Р±РёРЅРµС‚ РїСЂРµРїРѕРґР°РІР°С‚РµР»СЏ'),
+        title: const Text('Кабинет преподавателя'),
         actions: <Widget>[
           IconButton(
             onPressed: appState.isLoadingDashboard
                 ? null
                 : () => context.read<TeacherAppState>().refreshDashboard(),
             icon: const Icon(Icons.refresh_rounded),
-            tooltip: 'РћР±РЅРѕРІРёС‚СЊ',
+            tooltip: 'Обновить',
           ),
           TextButton.icon(
             onPressed: () => context.read<TeacherAppState>().signOut(),
             icon: const Icon(Icons.logout_rounded),
-            label: const Text('Р’С‹Р№С‚Рё'),
+            label: const Text('Выйти'),
           ),
           const SizedBox(width: 8),
         ],
@@ -48,7 +48,7 @@ class TeacherDashboardPage extends StatelessWidget {
       body: dashboard == null
           ? _EmptyState(
               message: appState.loadError ??
-                  'РќРµС‚ РґР°РЅРЅС‹С… РїСЂРµРїРѕРґР°РІР°С‚РµР»СЏ. РџСЂРѕРІРµСЂСЊС‚Рµ РїСЂРѕС„РёР»СЊ Рё РїРѕРІС‚РѕСЂРёС‚Рµ РѕР±РЅРѕРІР»РµРЅРёРµ.',
+                  'Нет данных преподавателя. Проверьте профиль и повторите обновление.',
             )
           : RefreshIndicator(
               onRefresh: () =>

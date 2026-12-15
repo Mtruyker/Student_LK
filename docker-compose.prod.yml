@@ -34,7 +34,7 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
       TEACHER_EMAIL: ${TEACHER_EMAIL:-teacher@example.com}
       TEACHER_PASSWORD: ${TEACHER_PASSWORD:-teacher123}
-      TEACHER_NAME: ${TEACHER_NAME:-Рђ. Рќ. РЎРµСЂРіРµРµРІ}
+      TEACHER_NAME: ${TEACHER_NAME:-А. Н. Сергеев}
     expose:
       - "8080"
 
