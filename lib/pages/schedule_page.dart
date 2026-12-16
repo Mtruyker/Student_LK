@@ -69,12 +69,15 @@ class _ScheduleHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: theme.brightness == Brightness.dark
+            ? AppColors.surfaceDark
+            : AppColors.surface,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: AppColors.borderDark),
+        border: Border.all(color: theme.colorScheme.outline),
       ),
       child: Row(
         children: <Widget>[
@@ -122,6 +125,7 @@ class _ScheduleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(18),
@@ -129,16 +133,16 @@ class _ScheduleCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Container(
-              width: 68,
-              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+              width: 78,
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 4),
               decoration: BoxDecoration(
                 color: AppColors.info.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(18),
               ),
               child: Text(
-                lesson.time,
+                lesson.time.replaceFirst('-', '-\n'),
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleSmall,
+                style: theme.textTheme.titleSmall?.copyWith(fontSize: 14),
               ),
             ),
             const SizedBox(width: 16),
@@ -151,9 +155,10 @@ class _ScheduleCard extends StatelessWidget {
                       Expanded(
                         child: Text(
                           lesson.subject,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontSize: 17,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.titleMedium?.copyWith(
+                                    fontSize: 17,
+                                  ),
                         ),
                       ),
                       Container(
@@ -162,7 +167,7 @@ class _ScheduleCard extends StatelessWidget {
                           vertical: 6,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.surfaceMuted,
+                          color: theme.colorScheme.surfaceContainerHighest,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(

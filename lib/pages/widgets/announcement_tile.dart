@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../models/student_models.dart';
 import '../../shared/theme/app_colors.dart';
@@ -35,33 +36,44 @@ class AnnouncementTile extends StatelessWidget {
             children: <Widget>[
               Text(
                 announcement.title,
-                style: theme.textTheme.titleSmall?.copyWith(
-                      fontSize: 15,
-                    ),
+                style: theme.textTheme.titleSmall?.copyWith(fontSize: 15),
               ),
               const SizedBox(height: 4),
               Text(
                 announcement.description,
-                style: theme.textTheme.bodySmall?.copyWith(
-                      height: 1.45,
-                    ),
+                style: theme.textTheme.bodySmall?.copyWith(height: 1.45),
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    _formatDateLabel(announcement.dateLabel),
+                    style: theme.textTheme.labelSmall,
+                  ),
+                ),
               ),
             ],
           ),
         ),
-        const SizedBox(width: 12),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: colorScheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Text(
-            announcement.dateLabel,
-            style: theme.textTheme.labelSmall,
-          ),
-        ),
       ],
     );
+  }
+
+  String _formatDateLabel(String value) {
+    final date = DateTime.tryParse(value);
+    if (date == null) {
+      return value;
+    }
+
+    return DateFormat('dd.MM.yyyy').format(date.toLocal());
   }
 }

@@ -41,8 +41,8 @@ class LessonPreview extends StatelessWidget {
                 Text(
                   '${lesson.time} • ${lesson.subject}',
                   style: theme.textTheme.titleMedium?.copyWith(
-                        fontSize: 16,
-                      ),
+                    fontSize: 16,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -77,18 +77,18 @@ class CompactLessonRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Container(
-          width: 56,
-          padding: const EdgeInsets.symmetric(vertical: 11),
+          width: 76,
+          padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 4),
           decoration: BoxDecoration(
             color: colorScheme.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(16),
           ),
           alignment: Alignment.center,
           child: Text(
-            lesson.time,
-            style: theme.textTheme.titleSmall?.copyWith(
-                  fontSize: 14,
-                ),
+            lesson.time.replaceFirst('-', '-\n'),
+            textAlign: TextAlign.center,
+            softWrap: false,
+            style: theme.textTheme.titleSmall?.copyWith(fontSize: 12),
           ),
         ),
         const SizedBox(width: 12),
@@ -110,8 +110,8 @@ class CompactLessonRow extends StatelessWidget {
                   Text(
                     lesson.subject,
                     style: theme.textTheme.titleSmall?.copyWith(
-                          fontSize: 15,
-                        ),
+                      fontSize: 15,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
