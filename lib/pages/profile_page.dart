@@ -80,18 +80,31 @@ class ProfilePage extends StatelessWidget {
                     segments: <ButtonSegment<ThemeMode>>[
                       ButtonSegment<ThemeMode>(
                         value: ThemeMode.light,
-                        icon: const Icon(Icons.light_mode_rounded),
-                        label: Text(AppLocalizations.of(context)!.themeLight),
+                        icon: const Icon(Icons.light_mode_rounded, size: 18),
+                        label: Text(
+                          AppLocalizations.of(context)!.themeLight,
+                          maxLines: 1,
+                          softWrap: false,
+                        ),
                       ),
                       ButtonSegment<ThemeMode>(
                         value: ThemeMode.system,
-                        icon: const Icon(Icons.settings_suggest_rounded),
-                        label: Text(AppLocalizations.of(context)!.themeAuto),
+                        icon: const Icon(Icons.settings_suggest_rounded,
+                            size: 18),
+                        label: Text(
+                          AppLocalizations.of(context)!.themeAuto,
+                          maxLines: 1,
+                          softWrap: false,
+                        ),
                       ),
                       ButtonSegment<ThemeMode>(
                         value: ThemeMode.dark,
-                        icon: const Icon(Icons.dark_mode_rounded),
-                        label: Text(AppLocalizations.of(context)!.themeDark),
+                        icon: const Icon(Icons.dark_mode_rounded, size: 18),
+                        label: Text(
+                          AppLocalizations.of(context)!.themeDark,
+                          maxLines: 1,
+                          softWrap: false,
+                        ),
                       ),
                     ],
                     selected: <ThemeMode>{appState.themeMode},
